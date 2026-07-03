@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEIC 900 二個月衝刺計畫</title>
+<meta name="description" content="60天多益TOEIC 900分讀書計畫工具：每日單字/文法/閱讀/聽力任務、學習資源連結與打勾進度追蹤。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1830;
+    --panel:#162140;
+    --panel2:#1D2C52;
+    --line: rgba(237,230,211,0.14);
+    --paper:#EDE6D3;
+    --paper-dim:#B9B4A2;
+    --muted:#8A93AE;
+    --gold:#C9A227;
+    --gold-bright:#EFCB5C;
+    --stamp:#B23A2E;
+    --ok:#5FA777;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(201,162,39,0.08), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(95,167,119,0.05), transparent 55%),
+      var(--ink);
+    color:var(--paper);
+    font-family:'Noto Sans TC', sans-serif;
+    line-height:1.55;
+    padding:28px 16px 80px;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+  h1,h2,h3{font-family:'Noto Serif TC', serif; margin:0; color:var(--paper);}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit;}
+
+  /* ===== Hero ticket ===== */
+  .ticket{
+    position:relative;
+    background:linear-gradient(180deg, var(--panel), var(--panel2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    overflow:hidden;
+  }
+  .ticket::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(90deg, transparent 0 34px, rgba(237,230,211,0.03) 34px 35px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--gold-bright);
+    border:1px solid rgba(201,162,39,0.4); border-radius:999px;
+    padding:4px 10px; margin-bottom:14px;
+  }
+  .eyebrow::before{content:'●'; font-size:8px; color:var(--gold);}
+  h1.title{font-size:30px; font-weight:900; letter-spacing:.01em;}
+  h1.title .sub{display:block; font-family:'Noto Sans TC',sans-serif; font-weight:500; font-size:14px; color:var(--paper-dim); margin-top:6px;}
+
+  .perf{
+    display:flex; align-items:center; margin:20px 0 18px;
+  }
+  .perf .line{flex:1; height:0; border-top:2px dashed rgba(237,230,211,0.25);}
+  .perf .hole{width:14px;height:14px;border-radius:50%;background:var(--ink); margin:0 -7px; box-shadow: inset 0 0 0 1px var(--line); position:relative; z-index:1;}
+
+  .ticket-grid{
+    display:grid; grid-template-columns: 1fr 1fr 1fr auto; gap:18px; align-items:end;
+  }
+  .field label{display:block; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px;}
+  .field .val{font-family:'JetBrains Mono',monospace; font-size:20px; color:var(--gold-bright); font-weight:700;}
+  .field input[type=date]{
+    background:var(--ink); border:1px solid var(--line); color:var(--paper);
+    font-family:'JetBrains Mono',monospace; font-size:14px; padding:7px 9px; border-radius:8px; width:100%;
+  }
+  .resetbtn{
+    background:transparent; border:1px solid rgba(178,58,46,0.5); color:#e8a89f;
+    font-family:'Noto Sans TC',sans-serif; font-size:12px; padding:9px 12px; border-radius:8px; cursor:pointer;
+    white-space:nowrap;
+  }
+  .resetbtn:hover{background:rgba(178,58,46,0.12);}
+
+  /* ===== stats ===== */
+  .stats{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:22px;}
+  .stat{background:rgba(0,0,0,0.18); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+  .stat .lbl{font-size:11px; color:var(--muted);}
+  .stat .pct{font-family:'JetBrains Mono',monospace; font-size:18px; color:var(--gold-bright); margin:4px 0 6px;}
+  .bar{height:5px; background:rgba(237,230,211,0.1); border-radius:99px; overflow:hidden;}
+  .bar > i{display:block; height:100%; background:linear-gradient(90deg, var(--gold), var(--gold-bright)); border-radius:99px;}
+
+  /* ===== week ribbon ===== */
+  .weeks{display:flex; gap:8px; overflow-x:auto; margin:26px 0 6px; padding-bottom:6px;}
+  .weekbtn{
+    flex:0 0 auto; cursor:pointer; text-align:left;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:9px 13px; min-width:150px;
+  }
+  .weekbtn .wk{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gold-bright);}
+  .weekbtn .wt{font-size:12.5px; color:var(--paper-dim); margin-top:2px;}
+  .weekbtn.active{border-color:var(--gold); background:var(--panel2); box-shadow:0 0 0 1px var(--gold) inset;}
+  .weekbtn.current .wk::after{content:' · 本週'; color:var(--ok);}
+
+  /* ===== day cards ===== */
+  .day{
+    border:1px solid var(--line); border-radius:12px; background:var(--panel);
+    margin-top:12px; overflow:hidden;
+  }
+  .day.iscurrent{border-color:var(--gold);}
+  .daytop{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 16px; cursor:pointer; user-select:none;
+  }
+  .daytop:hover{background:rgba(237,230,211,0.03);}
+  .daytop .left{display:flex; align-items:center; gap:12px; min-width:0;}
+  .daynum{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--gold-bright); font-size:15px; flex:0 0 auto;}
+  .daymeta{min-width:0;}
+  .daymeta .dtitle{font-size:14.5px; color:var(--paper); font-weight:500;}
+  .daymeta .dsub{font-size:11.5px; color:var(--muted); margin-top:1px;}
+  .dayprog{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); flex:0 0 auto;}
+  .chev{transition:transform .2s; color:var(--muted); flex:0 0 auto;}
+  .day.open .chev{transform:rotate(180deg);}
+
+  .daybody{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+  .day.open .daybody{max-height:2400px;}
+  .items{padding:4px 14px 14px;}
+
+  .item{
+    display:flex; gap:12px; padding:12px 8px; border-top:1px solid var(--line);
+  }
+  .item:first-child{border-top:none;}
+  .chk{
+    flex:0 0 auto; width:20px; height:20px; margin-top:2px; border-radius:5px;
+    border:1.5px solid var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    background:transparent;
+  }
+  .chk.on{background:var(--ok); border-color:var(--ok);}
+  .chk.on::after{content:'✓'; color:var(--ink); font-size:13px; font-weight:700;}
+  .ibody{flex:1; min-width:0;}
+  .irow1{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.05em;
+    padding:2px 7px; border-radius:5px; border:1px solid; text-transform:uppercase;
+  }
+  .tag.v{color:#7FD1D6; border-color:rgba(127,209,214,0.4);}
+  .tag.g{color:#C9A6E8; border-color:rgba(201,166,232,0.4);}
+  .tag.r{color:#E8B96A; border-color:rgba(232,185,106,0.4);}
+  .tag.l{color:#8FC98A; border-color:rgba(143,201,138,0.4);}
+  .tag.x{color:#E8A89F; border-color:rgba(232,168,159,0.4);}
+  .tag.m{color:var(--gold-bright); border-color:rgba(201,162,39,0.5);}
+  .itemtitle{font-size:14px; font-weight:500; color:var(--paper);}
+  .itemtitle.done{color:var(--muted); text-decoration:line-through;}
+  .time{font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace;}
+  .detail{font-size:12.5px; color:var(--paper-dim); margin-top:5px;}
+  .links{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+  .links a{
+    font-size:11.5px; color:var(--gold-bright); text-decoration:none; border:1px solid rgba(201,162,39,0.35);
+    padding:4px 9px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;
+  }
+  .links a:hover{background:rgba(201,162,39,0.1);}
+  .links a::after{content:'↗'; font-size:10px;}
+
+  footer{margin-top:30px; font-size:12px; color:var(--muted); text-align:center; padding-top:18px; border-top:1px solid var(--line);}
+  footer a{color:var(--gold-bright); text-decoration:none;}
+
+  @media(max-width:640px){
+    .ticket-grid{grid-template-columns:1fr 1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    h1.title{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ============ 1. 靜態資料 ============ */
+const WEEK_THEMES = [
+  {title:'第1週｜文法地基＋聽力入門', vocabTheme:'辦公室日常與人際互動', vocabQuery:'office daily interaction vocabulary', listeningFocus:'Part1 照片描述與 Part2 簡短問答基礎', readingFocus:'Part5 詞性判斷題'},
+  {title:'第2週｜語態時態進階＋Part2進階', vocabTheme:'會議與簡報', vocabQuery:'meetings presentations vocabulary', listeningFocus:'Part2 否定疑問句/附加問句 與 Part3 對話導入', readingFocus:'Part5 動詞時態與語態題'},
+  {title:'第3週｜連接詞子句＋Part3對話', vocabTheme:'行銷與業務', vocabQuery:'marketing sales vocabulary', listeningFocus:'Part3 三人對話與圖表對話題', readingFocus:'Part6 段落填空（連接詞／句意選填）'},
+  {title:'第4週｜比較介系詞＋Part4獨白', vocabTheme:'人力資源與財務', vocabQuery:'human resources finance vocabulary', listeningFocus:'Part4 簡短獨白（廣播／電話留言）', readingFocus:'Part7 單篇閱讀（email／memo）'},
+  {title:'第5週｜假設語氣特殊句型＋Part4進階', vocabTheme:'採購與物流', vocabQuery:'procurement logistics vocabulary', listeningFocus:'Part4 進階（會議摘要／意圖判斷題）', readingFocus:'Part7 單篇閱讀（廣告／公告）進階'},
+  {title:'第6週｜易混淆字詞＋多國口音', vocabTheme:'旅遊與訂房', vocabQuery:'travel reservations vocabulary', listeningFocus:'Part3+4 綜合、多國口音（英／澳／加）', readingFocus:'Part7 雙篇閱讀'},
+  {title:'第7週｜模考週①：弱點診斷', vocabTheme:'科技與辦公設備（複習加強）', vocabQuery:'technology office equipment vocabulary', listeningFocus:'全真模考聽力節奏訓練', readingFocus:'Part7 三篇閱讀（整合題）'},
+  {title:'第8週｜模考週②：全力衝刺', vocabTheme:'契約與法務（複習加強）', vocabQuery:'contracts legal vocabulary', listeningFocus:'聽力弱點加強＋精聽跟讀', readingFocus:'閱讀時間管理總複習'},
+];
+
+const GRAMMAR_TOPICS = [
+  ['詞性判斷：名詞 vs 動詞 vs 形容詞 vs 副詞','主詞與動詞一致性','現在式與過去式辨析','未來式與現在進行式','現在完成式 vs 過去完成式','可數／不可數名詞與冠詞用法'],
+  ['被動語態基礎','被動語態進階（含情態動詞）','情態動詞 can／must／should／may 用法','不定詞 to V 的用法','動名詞 V-ing 的用法','不定詞 vs 動名詞的選用規則'],
+  ['對等連接詞 and／but／or／so','從屬連接詞 although／because／since','副詞子句與分詞構句','關係代名詞 who／which／that','關係副詞 where／when／why','Part6 篇章連貫：轉折詞與代名詞指涉'],
+  ['比較級與最高級','倍數與程度副詞比較句型','介系詞：時間介系詞 in／on／at','介系詞：地點與方向介系詞','介系詞片語慣用搭配','易混淆詞組 affect／effect 等'],
+  ['假設語氣：第一／二條件句','假設語氣：第三條件句與混合時態','倒裝句 Only／Not only…but also','強調句型 It is…that','名詞子句（that子句／疑問詞子句）','同位語與插入語'],
+  ['易混淆字 economic vs economical','易混淆字 considerable vs considerate','固定搭配動詞片語（phrasal verbs）','多益慣用語（idioms）','副詞位置與句型判斷','連接副詞 however／therefore／moreover'],
+  ['Part5 高頻錯題總整理①','Part5 高頻錯題總整理②','時態語態綜合複習','子句與連接詞綜合複習','介系詞與慣用語綜合複習','弱點文法點個人化加強（依錯題本）'],
+  ['高頻詞性轉換題精練','高頻動詞時態題精練','高頻子句題精練','高頻介系詞／慣用語精練','混合題型限時訓練（15分鐘30題）','弱點文法點第二輪加強'],
+];
+
+const WEEKDAY_LABEL = ['一','二','三','四','五','六','日'];
+
+const OFFICIAL_RES = 'https://www.toeic.com.tw/preparation/online-learning-resources/';
+const OFFICIAL_HOME = 'https://www.toeic.com.tw/';
+const VOICETUBE = 'https://voicetube.com/';
+const ANKI = 'https://apps.ankiweb.net/';
+const MOCKTEST_ARTICLE = 'https://cln-asia.com/%E5%A4%9A%E7%9B%8A%E8%80%83%E8%A9%A6-toeic-%E5%85%A8%E6%94%BB%E7%95%A5/';
+
+function yt(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q);}
+function quizlet(q){return 'https://quizlet.com/search?query='+encodeURIComponent(q)+'&type=all';}
+
+/* ============ 2. 組出 60 天的內容 ============ */
+function buildPlan(){
+  const plan = [];
+  let dayNum = 0;
+
+  for(let w=0; w<8; w++){
+    const theme = WEEK_THEMES[w];
+    const topics = GRAMMAR_TOPICS[w];
+    for(let wd=1; wd<=7; wd++){
+      dayNum++;
+      let items;
+      if(dayNum === 1){
+        items = [
+          {cat:'模考', title:'完整全真模考一回（建立基準分數）', minutes:120,
+            detail:'在安靜、限時的環境下完整寫完一回聽力＋閱讀模擬試題，先不要訂正，單純模擬真實考試節奏，找出目前的實力起點。',
+            links:[{label:'免費多益線上模考', url:MOCKTEST_ARTICLE},{label:'官方線上學習資源', url:OFFICIAL_RES}]},
+          {cat:'複習', title:'對答案並分類錯題', minutes:40,
+            detail:'將錯題依「單字不會／文法不熟／閱讀太慢／聽力沒聽懂」四類記錄到錯題本，作為之後 8 週的加強依據。',
+            links:[]},
+          {cat:'其他', title:'安裝學習工具＋設定每日提醒', minutes:15,
+            detail:'安裝 Anki（間隔重複記憶）與 Quizlet（單字卡），建立「TOEIC 900」牌組，並設定每天固定的讀書時段提醒。',
+            links:[{label:'Anki 官網', url:ANKI},{label:'Quizlet 搜尋單字卡', url:quizlet('TOEIC vocabulary')}]},
+        ];
+      } else if(wd === 7){
+        items = [
+          {cat:'單字', title:'本週單字總複習（約 240 字）', minutes:35,
+            detail:'把這週背過的所有單字重新測驗一次，標記還不熟的字，加入「常錯字」牌組。',
+            links:[{label:'Quizlet 自我測驗', url:quizlet('TOEIC '+theme.vocabQuery)},{label:'Anki 複習排程', url:ANKI}]},
+          {cat:'文法', title:'本週文法錯題整理', minutes:30,
+            detail:'把這週 Part 5／6 練習中錯的題目重新做一次，並用自己的話寫下規則，加入筆記本。',
+            links:[{label:'YouTube 文法總複習', url:yt('多益文法 週複習 '+theme.title.replace(/第.週｜/, ''))}]},
+          {cat:'模考', title:'Part 5＋6 迷你測驗（30 題，限時 20 分鐘）', minutes:20,
+            detail:'模擬考場步調完成小考，考後立即檢討每一題的出題邏輯。',
+            links:[{label:'免費多益線上模考', url:MOCKTEST_ARTICLE}]},
+          {cat:'模考', title:'Part 3＋4 迷你聽力測驗（20 題）', minutes:20,
+            detail:'完整播放不暫停，訓練持續專注力，考後對照原文找出聽漏的關鍵字。',
+            links:[{label:'官方線上學習資源', url:OFFICIAL_RES},{label:'VoiceTube 精聽跟讀', url:VOICETUBE}]},
+          {cat:'複習', title:'本週學習心得＋下週目標設定', minutes:10,
+            detail:'寫下這週最大的收穫與卡關的地方，設定下週一個具體、可衡量的小目標。',
+            links:[]},
+        ];
+      } else {
+        const topic = topics[wd-1];
+        items = [
+          {cat:'單字', title: theme.vocabTheme+'：新單字 40 個', minutes:30,
+            detail:'精讀 40 個新單字並各造一句話加深印象，另外花 5 分鐘快速複習昨天背過的單字。',
+            links:[{label:'Quizlet 字卡搜尋', url:quizlet('TOEIC '+theme.vocabQuery)},{label:'YouTube 單字教學', url:yt('多益 '+theme.vocabTheme+' 單字')}]},
+          {cat:'文法', title: topic, minutes:45,
+            detail:'先理解文法規則與例句，再完成 Part 5 練習題 20 題，逐題訂正並寫下錯誤原因。',
+            links:[{label:'YouTube 文法教學', url:yt('多益文法 '+topic)},{label:'官方線上學習資源', url:OFFICIAL_RES}]},
+          {cat:'閱讀', title: theme.readingFocus, minutes:40,
+            detail:'針對本週閱讀重點限時作答 1～2 篇題組，計時完成後檢討每題的解題線索。',
+            links:[{label:'YouTube 閱讀技巧', url:yt('多益閱讀 '+theme.readingFocus)},{label:'官方線上學習資源', url:OFFICIAL_RES}]},
+          {cat:'聽力', title: theme.listeningFocus, minutes:35,
+            detail:'精聽 20 題並對照原文，接著跟讀（shadowing）10 分鐘，訓練語感與反應速度。',
+            links:[{label:'YouTube 聽力技巧', url:yt('多益聽力 '+theme.listeningFocus)},{label:'VoiceTube 影音跟讀', url:VOICETUBE}]},
+          {cat:'複習', title:'睡前 5 分鐘總複習', minutes:5,
+            detail:'快速瀏覽今天的錯題與新單字，寫入個人錯題本，為明天暖身。',
+            links:[]},
+        ];
+      }
+      plan.push({day:dayNum, week:w+1, weekday:wd, weekTitle:theme.title, dayTitle: dayNum===1?'診斷模考日':(wd===7?'週複習日':topics[wd-1]), items});
+    }
+  }
+
+  // 第9週（Day57-60）：考前總複習
+  const finalDays = [
+    {dayTitle:'總複習 Day①：全面掃描弱點', items:[
+      {cat:'單字', title:'錯題本單字總複習', minutes:30, detail:'把 8 週累積下來錯題本中的所有生字重新測驗一次。', links:[{label:'Quizlet 自我測驗', url:quizlet('TOEIC high frequency vocabulary')}]},
+      {cat:'文法', title:'錯題本文法規則總複習', minutes:30, detail:'重新瀏覽所有文法筆記，特別加強重複出錯超過 2 次的規則。', links:[{label:'官方線上學習資源', url:OFFICIAL_RES}]},
+      {cat:'模考', title:'完整全真模考一回', minutes:120, detail:'在早上與正式考試相同的時段進行，完整體驗考試節奏與體力分配。', links:[{label:'免費多益線上模考', url:MOCKTEST_ARTICLE}]},
+      {cat:'複習', title:'對答案，標記仍不熟的題型', minutes:30, detail:'找出這回模考中分數掉最多的大題，列為明天的重點加強項目。', links:[]},
+    ]},
+    {dayTitle:'總複習 Day②：檢討與最後加強', items:[
+      {cat:'複習', title:'模考錯題深度檢討', minutes:45, detail:'針對昨天模考中錯的題目，逐一分析是單字、文法還是速度問題。', links:[]},
+      {cat:'文法', title:'最弱 1～2 大題集中加強', minutes:40, detail:'挑出目前最弱的 1～2 個大題型，針對性地多做 20～30 題練習。', links:[{label:'YouTube 弱點加強', url:yt('多益 高分技巧 考前衝刺')}]},
+      {cat:'聽力', title:'精聽跟讀維持語感', minutes:25, detail:'選擇之前做過的聽力題目重新精聽＋跟讀，讓耳朵保持在最佳狀態。', links:[{label:'VoiceTube 影音跟讀', url:VOICETUBE}]},
+      {cat:'複習', title:'更新最終錯題摘要筆記', minutes:15, detail:'把所有筆記整理成一頁「考前速讀摘要」，方便最後兩天快速瀏覽。', links:[]},
+    ]},
+    {dayTitle:'考前放鬆日', items:[
+      {cat:'複習', title:'輕鬆瀏覽單字文法筆記（不做新題）', minutes:30, detail:'只看熟悉的內容，建立信心，避免考前恐慌硬塞新知識。', links:[]},
+      {cat:'其他', title:'確認考場交通與時間', minutes:15, detail:'查好考場地址、交通方式與抵達時間，抓出門時間，避免考試當天慌亂。', links:[{label:'官方測驗服務專區', url:OFFICIAL_HOME}]},
+      {cat:'其他', title:'準備應考用品', minutes:15, detail:'身分證件、准考證、2B 鉛筆或黑色原子筆、非電子錶、口罩等提前準備好。', links:[]},
+      {cat:'其他', title:'早點休息，避免熬夜', minutes:0, detail:'今天不安排高強度讀書，讓大腦充分休息，睡眠品質比多做十題更重要。', links:[]},
+    ]},
+    {dayTitle:'考前一天：心情調適', items:[
+      {cat:'複習', title:'考前速讀摘要最後一次瀏覽', minutes:20, detail:'只看昨天整理的重點摘要，5～10 個常錯文法點快速複習即可。', links:[]},
+      {cat:'其他', title:'心情調適與呼吸放鬆', minutes:10, detail:'做幾次深呼吸，提醒自己已經準備了 60 天，相信平時累積的實力。', links:[]},
+      {cat:'其他', title:'再次確認應考用品與鬧鐘', minutes:10, detail:'把准考證、證件、文具放進包包，設定 2 個鬧鐘，早點就寢。', links:[]},
+    ]},
+  ];
+  finalDays.forEach((d,i)=>{
+    dayNum++;
+    plan.push({day:dayNum, week:9, weekday:i+1, weekTitle:'第9週｜考前總複習與應考準備', dayTitle:d.dayTitle, items:d.items});
+  });
+
+  return plan;
+}
+const PLAN = buildPlan();
+const TOTAL_DAYS = PLAN.length;
+
+/* ============ 3. 進度儲存（使用瀏覽器 localStorage，資料只存在你自己的裝置與瀏覽器裡） ============ */
+const STORAGE_KEY = 'toeic_progress_v1';
+let progress = {startDate: todayISO(), checks:{}, openWeek:1};
+
+function todayISO(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+async function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      progress = Object.assign(progress, parsed);
+    }
+  }catch(e){ /* 尚無資料或瀏覽器不支援 localStorage，使用預設值 */ }
+}
+async function saveProgress(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }
+  catch(e){ console.error('儲存進度失敗', e); }
+}
+
+/* ============ 4. 計算 ============ */
+function dateForDay(dayNum){
+  const start = new Date(progress.startDate+'T00:00:00');
+  const d = new Date(start);
+  d.setDate(start.getDate() + (dayNum-1));
+  return d;
+}
+function fmtDate(d){
+  return (d.getMonth()+1)+'/'+d.getDate();
+}
+function currentDayNum(){
+  const start = new Date(progress.startDate+'T00:00:00');
+  const now = new Date(); now.setHours(0,0,0,0);
+  const diff = Math.floor((now - start)/86400000) + 1;
+  return Math.min(Math.max(diff,1), TOTAL_DAYS);
+}
+function itemKey(day, idx){ return 'd'+day+'-'+idx; }
+function isChecked(day, idx){ return !!progress.checks[itemKey(day,idx)]; }
+function toggleCheck(day, idx){
+  const k = itemKey(day, idx);
+  progress.checks[k] = !progress.checks[k];
+  saveProgress();
+}
+
+function categoryStats(){
+  const cats = {'單字':0,'文法':0,'閱讀':0,'聽力':0,'複習':0};
+  const done = {'單字':0,'文法':0,'閱讀':0,'聽力':0,'複習':0};
+  PLAN.forEach(day=>{
+    day.items.forEach((it, idx)=>{
+      if(cats.hasOwnProperty(it.cat)){
+        cats[it.cat]++;
+        if(isChecked(day.day, idx)) done[it.cat]++;
+      }
+    });
+  });
+  return {cats, done};
+}
+function dayProgress(day){
+  const total = day.items.length;
+  let done = 0;
+  day.items.forEach((it,idx)=>{ if(isChecked(day.day, idx)) done++; });
+  return {done, total};
+}
+function tagClass(cat){
+  return {'單字':'v','文法':'g','閱讀':'r','聽力':'l','複習':'x','模考':'m','其他':'x'}[cat] || 'x';
+}
+
+/* ============ 5. 畫面渲染 ============ */
+let selectedWeek = 1;
+let openDays = new Set();
+
+function render(){
+  const cur = currentDayNum();
+  const curWeek = PLAN.find(d=>d.day===cur).week;
+  if(!render._inited){ selectedWeek = curWeek; openDays.add(cur); render._inited = true; }
+
+  const examDate = dateForDay(TOTAL_DAYS);
+  const daysLeft = Math.max(Math.ceil((examDate - new Date(new Date().toDateString()))/86400000), 0);
+  const {cats, done} = categoryStats();
+
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="ticket">
+      <span class="eyebrow">STUDY PLAN · READING &amp; LISTENING</span>
+      <h1 class="title">TOEIC 900 二個月衝刺計畫
+        <span class="sub">60 天計畫｜單字・文法・閱讀・聽力 全方位訓練｜每日任務＋資源連結＋checklist</span>
+      </h1>
+
+      <div class="perf"><span class="hole"></span><span class="line"></span><span class="hole"></span></div>
+
+      <div class="ticket-grid">
+        <div class="field">
+          <label>開始讀書日</label>
+          <input type="date" id="startDateInput" value="${progress.startDate}">
+        </div>
+        <div class="field">
+          <label>今天是</label>
+          <div class="val mono">DAY ${cur} / ${TOTAL_DAYS}</div>
+        </div>
+        <div class="field">
+          <label>距離第 60 天（建議應考週）</label>
+          <div class="val mono">${daysLeft} 天</div>
+        </div>
+        <button class="resetbtn" id="resetBtn">重設進度</button>
+      </div>
+
+      <div class="stats">
+        ${['單字','文法','閱讀','聽力','複習'].map(c=>{
+          const pct = cats[c] ? Math.round(done[c]/cats[c]*100) : 0;
+          return `<div class="stat">
+            <div class="lbl">${c}完成率</div>
+            <div class="pct">${pct}%</div>
+            <div class="bar"><i style="width:${pct}%"></i></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="weeks" id="weekRibbon">
+      ${Array.from({length:9}, (_,i)=>i+1).map(w=>{
+        const wDays = PLAN.filter(d=>d.week===w);
+        const wt = wDays[0].weekTitle.replace(/第\d週｜/, '');
+        return `<div class="weekbtn ${w===selectedWeek?'active':''} ${w===curWeek?'current':''}" data-week="${w}">
+          <div class="wk">第 ${w} 週</div>
+          <div class="wt">${wt}</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div id="dayList"></div>
+
+    <footer>
+      本計畫為自學框架，請依個人現有程度彈性調整每日份量與順序。<br>
+      正式報名與應考資訊請以 <a href="${OFFICIAL_HOME}" target="_blank" rel="noopener">TOEIC 官方網站</a> 公告為準。
+    </footer>
+  `;
+
+  renderDayList(cur);
+  bindHeaderEvents();
+}
+
+function renderDayList(cur){
+  const list = document.getElementById('dayList');
+  const days = PLAN.filter(d=>d.week===selectedWeek);
+  list.innerHTML = days.map(day=>{
+    const {done,total} = dayProgress(day);
+    const isOpen = openDays.has(day.day);
+    const dateStr = fmtDate(dateForDay(day.day));
+    return `
+    <div class="day ${isOpen?'open':''} ${day.day===cur?'iscurrent':''}" data-day="${day.day}">
+      <div class="daytop" data-toggle="${day.day}">
+        <div class="left">
+          <div class="daynum">DAY ${String(day.day).padStart(2,'0')}</div>
+          <div class="daymeta">
+            <div class="dtitle">${day.dayTitle}</div>
+            <div class="dsub">星期${WEEKDAY_LABEL[day.weekday-1]||''}　${dateStr}${day.day===cur?'　· 今天':''}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="dayprog">${done}/${total}</div>
+          <div class="chev">▾</div>
+        </div>
+      </div>
+      <div class="daybody">
+        <div class="items">
+          ${day.items.map((it, idx)=>{
+            const checked = isChecked(day.day, idx);
+            return `
+            <div class="item">
+              <div class="chk ${checked?'on':''}" data-day="${day.day}" data-idx="${idx}"></div>
+              <div class="ibody">
+                <div class="irow1">
+                  <span class="tag ${tagClass(it.cat)}">${it.cat}</span>
+                  <span class="itemtitle ${checked?'done':''}">${it.title}</span>
+                  ${it.minutes ? `<span class="time">${it.minutes} 分鐘</span>` : ''}
+                </div>
+                <div class="detail">${it.detail}</div>
+                ${it.links && it.links.length ? `<div class="links">${it.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>` : ''}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  list.querySelectorAll('[data-toggle]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const d = parseInt(el.getAttribute('data-toggle'));
+      if(openDays.has(d)) openDays.delete(d); else openDays.add(d);
+      renderDayList(currentDayNum());
+    });
+  });
+  list.querySelectorAll('.chk').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const d = parseInt(el.getAttribute('data-day'));
+      const idx = parseInt(el.getAttribute('data-idx'));
+      toggleCheck(d, idx);
+      render();
+    });
+  });
+}
+
+function bindHeaderEvents(){
+  document.getElementById('startDateInput').addEventListener('change', (e)=>{
+    progress.startDate = e.target.value;
+    saveProgress();
+    render();
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    if(confirm('確定要清除所有打勾進度嗎？此動作無法復原。')){
+      progress.checks = {};
+      saveProgress();
+      render();
+    }
+  });
+  document.querySelectorAll('.weekbtn').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      selectedWeek = parseInt(el.getAttribute('data-week'));
+      render();
+    });
+  });
+}
+
+/* ============ 6. 啟動 ============ */
+(async function init(){
+  await loadProgress();
+  render();
+})();
+</script>
+</body>
+</html>
